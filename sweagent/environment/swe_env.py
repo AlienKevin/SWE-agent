@@ -155,6 +155,7 @@ class SWEEnv:
             startup_commands = [
                 f"cd /{self.repo.repo_name}",
                 "export ROOT=$(pwd -P)",
+                "git remote set-url origin $(git remote get-url origin | sed 's/swesmith/swe-smith/g')",
                 *self.repo.get_reset_commands(),
             ]
             self.communicate(
