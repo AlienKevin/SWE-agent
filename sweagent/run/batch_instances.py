@@ -278,7 +278,7 @@ class SWEBenchInstances(BaseModel, AbstractInstanceSource):
     dataset. This will override the automatic path set by `subset`.
     """
 
-    split: Literal["dev", "test"] = "dev"
+    split: Literal["dev", "test", "rust", "go", "java", "jsts", "c", "cpp", "ruby", "php"] = "dev"
 
     deployment: DeploymentConfig = Field(
         default_factory=lambda: DockerDeploymentConfig(image="python:3.11"),
@@ -310,7 +310,7 @@ class SWEBenchInstances(BaseModel, AbstractInstanceSource):
             "verified": "princeton-nlp/SWE-Bench_Verified",
             "lite": "princeton-nlp/SWE-Bench_Lite",
             "multimodal": "princeton-nlp/SWE-Bench_Multimodal",
-            "multilingual": "swe-bench/SWE-Bench_Multilingual",
+            "multilingual": "AlienKevin/SWE-Bench_Multilingual",
         }
 
         if self.subset not in dataset_mapping:
