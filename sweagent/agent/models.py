@@ -712,8 +712,14 @@ class LiteLLMModel(AbstractModel):
         if self.lm_provider == "anthropic":
             completion_kwargs["max_tokens"] = self.model_max_output_tokens
         try:
+            if 'portkey' in self.config.name:
+                extra_headers = {'x-portkey-provider': '@openai', 'x-portkey-api-key': os.getenv('PORTKEY_API_KEY')}
+                model = self.config.name.replace('portkey/', '')
+            else:
+                model = self.config.name
+                extra_headers = None
             response: litellm.types.utils.ModelResponse = litellm.completion(  # type: ignore
-                model=self.config.name,
+                model=model,
                 messages=messages,
                 temperature=self.config.temperature if temperature is None else temperature,
                 top_p=self.config.top_p,
@@ -723,6 +729,8 @@ class LiteLLMModel(AbstractModel):
                 **completion_kwargs,
                 **extra_args,
                 n=n,
+                drop_params=True,
+                extra_headers=extra_headers,
             )
         except litellm.exceptions.ContextWindowExceededError as e:
             raise ContextWindowExceededError from e
