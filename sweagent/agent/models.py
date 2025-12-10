@@ -585,7 +585,7 @@ class LiteLLMModel(AbstractModel):
         self.logger = get_logger("swea-lm", emoji="🤖")
 
         if tools.use_function_calling:
-            if not litellm.utils.supports_function_calling(model=self.config.name):
+            if (self.config.name != "openai/portkey/gpt-5-mini") and (not litellm.utils.supports_function_calling(model=self.config.name)):
                 msg = (
                     f"Model {self.config.name} does not support function calling. If your model"
                     " does not support function calling, you can use `parse_function='thought_action'` instead. "
